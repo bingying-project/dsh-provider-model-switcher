@@ -1,6 +1,6 @@
 {
   "name": "dsh-provider-model-switcher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Provider-first model switcher for the DSH composer: shows which provider owns the selected model and jumps straight to that provider's settings.",
   "type": "module",
   "license": "MIT",
@@ -18,7 +18,7 @@
   "icon": "./icon.svg",
   "main": "index.js",
   "scripts": {
-    "test": "node test/smoke.cjs && node test/install-spec.cjs && node test/market-pr-spec.cjs && node test/screenshots-spec.cjs",
+    "test": "node test/compat-spec.cjs && node test/smoke.cjs && node test/install-spec.cjs && node test/market-pr-spec.cjs && node test/screenshots-spec.cjs",
     "market:check": "node test/market-check.cjs",
     "market:pr": "node scripts/market-pr.cjs",
     "screenshots": "node test/screenshots-spec.cjs"
@@ -51,7 +51,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.2"
   },
   "dsh": {
     "manifestVersion": 1,

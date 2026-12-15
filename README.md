@@ -22,7 +22,8 @@ so a switch made here is instantly reflected by the native seat.
 
 ## Install
 
-Requires DSH `0.2.2-rc.1` or a compatible `0.2.x` build.
+Requires DSH `0.2.2-rc.1` or later in the `0.2.x` line, or `0.3.0-rc.2` or
+later in the `0.3.x` line. DSH checks `engines.dsh` at install and startup.
 
 **From the sidebar (recommended)**
 
@@ -47,7 +48,7 @@ https://github.com/bingying-project/dsh-provider-model-switcher
 ```
 
 A bare `owner/repo` is **not** accepted — DSH reads it as a registry package
-name and rejects it. Pin a release with a fragment: `github:bingying-project/dsh-provider-model-switcher#v1.0.0`.
+name and rejects it. Pin a release with a fragment: `github:bingying-project/dsh-provider-model-switcher#v1.1.0`.
 
 **From a local tarball or checkout**
 
@@ -80,8 +81,11 @@ the composer to its stock behaviour; no other files are touched.
 - Every optional platform service (`modelDirectories`, `locale`, `shortcuts`) is
   probed before use. A missing one degrades the affected feature to a no-op and
   never breaks the composer.
-- `engines.dsh` pins the tested host range. On an incompatible host the plugin
-  manager reports the mismatch instead of loading it.
+- `engines.dsh` pins the tested host range (`^0.2.2-rc.1 || ^0.3.0-rc.2`). On an
+  incompatible host the plugin manager reports the mismatch instead of loading
+  it. Both lines expose the same slots and model-directory services this plugin
+  consumes; `test/compat-spec.cjs` keeps the declared range in sync with what
+  has actually been verified.
 
 ## Submitting to the plugin market
 

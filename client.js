@@ -300,7 +300,7 @@ window.__ModuleLoader__.load({
       if (alreadyOpen !== null && activateModelsSection(alreadyOpen)) return true;
 
       // 1. A settings service exposing openSection directly (not present in
-      //    0.2.2-rc.1, kept for forward compatibility).
+      //    0.2.2-rc.1 or 0.3.0-rc.2, kept for forward compatibility).
       for (const serviceName of ['settingsShell', 'settingsNavigation', 'settingsUi']) {
         const service = optionalService(ctx, serviceName);
         const actions = service && (service.actions || service);
