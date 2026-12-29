@@ -1,6 +1,6 @@
 {
   "name": "dsh-provider-model-switcher",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Provider-first model switcher for the DSH composer: shows which provider owns the selected model and jumps straight to that provider's settings.",
   "type": "module",
   "license": "MIT",
@@ -51,7 +51,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.2"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.2 || ^0.4.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,

@@ -299,18 +299,25 @@ window.__ModuleLoader__.load({
       const alreadyOpen = findSettingsPanel();
       if (alreadyOpen !== null && activateModelsSection(alreadyOpen)) return true;
 
-      // 1. A settings service exposing openSection directly (not present in
-      //    0.2.2-rc.1 or 0.3.0-rc.2, kept for forward compatibility).
-      for (const serviceName of ['settingsShell', 'settingsNavigation', 'settingsUi']) {
+      // 1. A settings service that opens a section directly. 0.4.0 provides
+      //    `settingsNavigation.open({ section })`; 0.2.x and 0.3.x provide
+      //    nothing here, so this step stays optional and falls through to the
+      //    platform's own settings.open command below.
+      for (const serviceName of ['settingsNavigation', 'settingsShell', 'settingsUi']) {
         const service = optionalService(ctx, serviceName);
         const actions = service && (service.actions || service);
-        if (actions && typeof actions.openSection === 'function') {
-          try {
+        if (!actions) continue;
+        try {
+          if (serviceName === 'settingsNavigation' && typeof actions.open === 'function') {
+            actions.open({ section: 'models' });
+            return true;
+          }
+          if (typeof actions.openSection === 'function') {
             actions.openSection('models');
             return true;
-          } catch (error) {
-            report(error);
           }
+        } catch (error) {
+          report(error);
         }
       }
 

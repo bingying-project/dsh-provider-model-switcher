@@ -7,7 +7,7 @@
  * (see dsh-app-boot/src/plugin-compatibility.ts, extracted from app.asar), so
  * a range that stops at 0.2.x blocks the plugin on 0.3.0-rc.2 even when the
  * code is compatible. This test is the loud version of that check: it pins
- * both the 0.2.x and 0.3.x lines as accepted, and the next minor as refused.
+ * every verified DSH line as accepted, and the next minor as refused.
  *
  * The comparator below implements only the `||`-joined caret ranges this
  * manifest uses, for 0.x carets: ^0.a.b-c means >=0.a.b-c < 0.(a+1).0-0.
@@ -82,7 +82,11 @@ const cases = [
   ['0.3.0-rc.2', true, 'the DSH build that reported the incompatibility'],
   ['0.3.0', true, 'the 0.3 line release'],
   ['0.3.9', true, 'later 0.3 patches'],
-  ['0.4.0-rc.1', false, 'next minor is not claimed until verified'],
+  ['0.4.0-rc.0', false, 'below the declared 0.4 floor'],
+  ['0.4.0-rc.1', true, 'the DSH build that reported the incompatibility'],
+  ['0.4.0', true, 'the 0.4 line release'],
+  ['0.4.9', true, 'later 0.4 patches'],
+  ['0.5.0-rc.1', false, 'next minor is not claimed until verified'],
 ];
 
 let failed = 0;
@@ -99,6 +103,6 @@ if (typeof range !== 'string' || range.trim() === '') {
 }
 
 console.log(failed === 0
-  ? '\nengines.dsh "' + range + '" accepts 0.2.x and 0.3.x, refuses 0.4.x.'
+  ? '\nengines.dsh "' + range + '" accepts 0.2.x, 0.3.x and 0.4.x, refuses 0.5.x.'
   : '\n' + failed + ' case(s) diverged.');
 process.exit(failed === 0 ? 0 : 1);
